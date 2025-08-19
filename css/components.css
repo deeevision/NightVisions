@@ -1,0 +1,398 @@
+/* css/components.css - 컴포넌트별 스타일 */
+
+/* Control Panel Styles */
+.control-panel {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: white;
+    padding: 15px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    z-index: 1000;
+    max-width: 240px;
+    animation: slideIn 0.3s ease-out;
+}
+
+.control-section {
+    margin-bottom: 15px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.control-section:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.control-title {
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.control-button {
+    padding: 8px 12px;
+    margin: 3px 0;
+    background: var(--secondary-color);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    display: block;
+    width: 100%;
+    text-align: left;
+    transition: var(--transition);
+    color: var(--text-color);
+}
+
+.control-button:hover {
+    background: #e9ecef;
+    transform: translateX(2px);
+}
+
+.control-button.active {
+    background: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+    font-weight: 500;
+}
+
+/* Time Controls */
+.time-display {
+    text-align: center;
+    font-weight: 600;
+    font-size: 18px;
+    color: var(--primary-color);
+    margin: 10px 0;
+    padding: 10px;
+    background: var(--secondary-color);
+    border-radius: 6px;
+    border: 2px solid var(--primary-color);
+}
+
+.time-slider {
+    width: 100%;
+    margin: 12px 0;
+    -webkit-appearance: none;
+    height: 6px;
+    border-radius: 3px;
+    background: #ddd;
+    outline: none;
+}
+
+.time-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--primary-color);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.time-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+    box-shadow: 0 0 0 8px rgba(0, 60, 123, 0.1);
+}
+
+.time-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    margin-top: 10px;
+}
+
+.time-button {
+    padding: 8px;
+    font-size: 12px;
+    text-align: center;
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: var(--transition);
+    font-weight: 500;
+}
+
+.time-button:hover {
+    background: var(--secondary-color);
+    border-color: var(--primary-color);
+}
+
+.time-button.active {
+    background: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+/* Info Panel Styles */
+.info-panel {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: white;
+    padding: 18px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    max-width: 380px;
+    max-height: 520px;
+    overflow-y: auto;
+    z-index: 1000;
+    animation: slideIn 0.3s ease-out;
+}
+
+.info-panel h3 {
+    margin: 0 0 15px 0;
+    color: var(--primary-color);
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.info-panel h4 {
+    margin: 10px 0;
+    color: var(--primary-color);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Route Controls */
+.route-controls {
+    max-height: 250px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+.route-control-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 8px 0;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    transition: var(--transition);
+    background: white;
+}
+
+.route-control-item:hover {
+    background: var(--secondary-color);
+    transform: translateX(-2px);
+}
+
+.route-control-item.visible {
+    background: #e7f3ff;
+    border-color: #007bff;
+}
+
+.route-name {
+    font-weight: 600;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    color: var(--text-color);
+}
+
+.route-color-indicator {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    margin-right: 10px;
+    border: 1px solid rgba(0,0,0,0.1);
+}
+
+.route-toggle {
+    padding: 5px 10px;
+    font-size: 11px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: var(--transition);
+    font-weight: 500;
+}
+
+.route-toggle.visible {
+    background: #dc3545;
+    color: white;
+}
+
+.route-toggle.hidden {
+    background: #28a745;
+    color: white;
+}
+
+.route-toggle:hover {
+    opacity: 0.85;
+    transform: scale(1.05);
+}
+
+.route-stats {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+
+/* Route Info Summary */
+.info-summary {
+    padding: 12px;
+    background: var(--secondary-color);
+    border-radius: 6px;
+    border-left: 4px solid var(--primary-color);
+}
+
+.info-title {
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--primary-color);
+    font-size: 14px;
+}
+
+.info-content {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--text-color);
+}
+
+/* Legend Styles */
+.legend {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    background: white;
+    padding: 15px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    z-index: 1000;
+    max-width: 260px;
+    animation: slideUp 0.3s ease-out;
+}
+
+.legend h4 {
+    margin: 0 0 12px 0;
+    font-size: 14px;
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    margin: 8px 0;
+    font-size: 13px;
+    color: var(--text-color);
+}
+
+.legend-color {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    margin-right: 10px;
+    border: 2px solid white;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+/* Info Window Styles */
+.info-window {
+    padding: 14px;
+    min-width: 300px;
+    font-size: 13px;
+    background: white;
+    border-radius: 6px;
+}
+
+.info-window h4 {
+    margin: 0 0 12px 0;
+    color: var(--primary-color);
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.info-window p {
+    margin: 8px 0;
+    line-height: 1.5;
+}
+
+.info-section {
+    margin: 12px 0;
+    padding: 10px;
+    background: var(--secondary-color);
+    border-radius: 4px;
+    border-left: 4px solid var(--primary-color);
+}
+
+/* Direction Indicators */
+.direction-indicator {
+    font-size: 12px;
+    margin-left: 6px;
+    padding: 2px 6px;
+    border-radius: 3px;
+    background: rgba(255,255,255,0.9);
+    font-weight: 500;
+}
+
+.direction-up { 
+    color: #0066cc; 
+    border: 1px solid #0066cc;
+}
+
+.direction-down { 
+    color: #cc6600;
+    border: 1px solid #cc6600;
+}
+
+/* Animations */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Custom Scrollbar for Components */
+.route-controls::-webkit-scrollbar,
+.info-panel::-webkit-scrollbar {
+    width: 6px;
+}
+
+.route-controls::-webkit-scrollbar-track,
+.info-panel::-webkit-scrollbar-track {
+    background: var(--secondary-color);
+    border-radius: 3px;
+}
+
+.route-controls::-webkit-scrollbar-thumb,
+.info-panel::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: 3px;
+}
+
+.route-controls::-webkit-scrollbar-thumb:hover,
+.info-panel::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-dark);
+}

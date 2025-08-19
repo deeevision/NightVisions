@@ -1,0 +1,467 @@
+/* css/responsive.css - 반응형 디자인 */
+
+/* 태블릿 (1024px 이하) */
+@media screen and (max-width: 1024px) {
+    body {
+        padding: 15px;
+    }
+    
+    #header h1 {
+        font-size: 1.5rem;
+    }
+    
+    #map_wrap {
+        height: 600px;
+    }
+    
+    .info-panel {
+        max-width: 320px;
+        max-height: 450px;
+    }
+    
+    .control-panel {
+        max-width: 220px;
+    }
+    
+    .legend {
+        max-width: 240px;
+    }
+}
+
+/* 모바일 가로 (768px 이하) */
+@media screen and (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+    
+    #header {
+        padding: 15px;
+    }
+    
+    #header h1 {
+        font-size: 1.3rem;
+    }
+    
+    #header p {
+        font-size: 0.9rem;
+    }
+    
+    #file-input-container {
+        padding: 15px;
+    }
+    
+    #map_wrap {
+        height: 500px;
+    }
+    
+    /* 패널들을 하단으로 이동 */
+    .control-panel,
+    .info-panel {
+        position: fixed;
+        bottom: 0;
+        top: auto;
+        left: 0;
+        right: 0;
+        max-width: 100%;
+        border-radius: var(--border-radius) var(--border-radius) 0 0;
+        max-height: 50vh;
+        transform: translateY(calc(100% - 50px));
+        transition: transform 0.3s ease;
+    }
+    
+    .control-panel:hover,
+    .info-panel:hover,
+    .control-panel.active,
+    .info-panel.active {
+        transform: translateY(0);
+    }
+    
+    /* 패널 헤더 추가 (드래그 핸들) */
+    .control-panel::before,
+    .info-panel::before {
+        content: '';
+        position: absolute;
+        top: 10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 40px;
+        height: 4px;
+        background: var(--border-color);
+        border-radius: 2px;
+    }
+    
+    .info-panel {
+        display: none; /* 모바일에서는 기본 숨김 */
+    }
+    
+    .legend {
+        position: fixed;
+        bottom: 60px;
+        left: 10px;
+        right: 10px;
+        max-width: 100%;
+        padding: 12px;
+    }
+    
+    .legend h4 {
+        font-size: 13px;
+    }
+    
+    .legend-item {
+        font-size: 12px;
+    }
+    
+    /* 모바일 버튼 크기 조정 */
+    .button {
+        padding: 12px 16px;
+        font-size: 13px;
+        width: 100%;
+        margin: 5px 0;
+    }
+    
+    /* 시간 버튼 그리드 조정 */
+    .time-buttons {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* 모바일 세로 (480px 이하) */
+@media screen and (max-width: 480px) {
+    body {
+        padding: 5px;
+    }
+    
+    #header {
+        padding: 12px;
+        margin-bottom: 10px;
+    }
+    
+    #header h1 {
+        font-size: 1.1rem;
+        margin-bottom: 5px;
+    }
+    
+    #header p {
+        font-size: 0.85rem;
+    }
+    
+    #file-input-container {
+        padding: 12px;
+        margin-bottom: 10px;
+    }
+    
+    #file-input-container label {
+        font-size: 13px;
+    }
+    
+    #fileInput {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+    
+    #map_wrap {
+        height: 400px;
+    }
+    
+    /* 컨트롤 패널 간소화 */
+    .control-panel {
+        padding: 12px;
+    }
+    
+    .control-section {
+        margin-bottom: 10px;
+        padding-bottom: 8px;
+    }
+    
+    .control-title {
+        font-size: 12px;
+    }
+    
+    .control-button {
+        padding: 6px 10px;
+        font-size: 11px;
+    }
+    
+    .time-display {
+        font-size: 16px;
+        padding: 8px;
+    }
+    
+    /* 범례 최소화 */
+    .legend {
+        bottom: 55px;
+        padding: 10px;
+    }
+    
+    .legend-color {
+        width: 18px;
+        height: 18px;
+    }
+    
+    /* 정보창 크기 조정 */
+    .info-window {
+        min-width: 250px;
+        padding: 12px;
+        font-size: 12px;
+    }
+    
+    .info-window h4 {
+        font-size: 14px;
+    }
+}
+
+/* 초소형 모바일 (360px 이하) */
+@media screen and (max-width: 360px) {
+    #header h1 {
+        font-size: 1rem;
+    }
+    
+    #map_wrap {
+        height: 350px;
+    }
+    
+    .time-buttons {
+        grid-template-columns: 1fr;
+    }
+    
+    .legend-item {
+        font-size: 11px;
+    }
+    
+    .legend-color {
+        width: 16px;
+        height: 16px;
+        margin-right: 8px;
+    }
+}
+
+/* 가로 모드 감지 */
+@media screen and (orientation: landscape) and (max-height: 600px) {
+    #header {
+        padding: 10px;
+    }
+    
+    #header h1 {
+        font-size: 1.2rem;
+    }
+    
+    #map_wrap {
+        height: calc(100vh - 180px);
+    }
+    
+    .control-panel,
+    .info-panel {
+        max-height: 40vh;
+    }
+    
+    .legend {
+        bottom: 10px;
+    }
+}
+
+/* 고해상도 디스플레이 */
+@media screen and (min-width: 1440px) {
+    #header h1 {
+        font-size: 2rem;
+    }
+    
+    #map_wrap {
+        height: 750px;
+    }
+    
+    .control-panel {
+        max-width: 280px;
+        padding: 20px;
+    }
+    
+    .info-panel {
+        max-width: 420px;
+        max-height: 600px;
+        padding: 20px;
+    }
+    
+    .legend {
+        max-width: 300px;
+        padding: 20px;
+    }
+}
+
+/* 4K 디스플레이 */
+@media screen and (min-width: 2560px) {
+    body {
+        max-width: 2400px;
+        margin: 0 auto;
+    }
+    
+    #header h1 {
+        font-size: 2.5rem;
+    }
+    
+    #header p {
+        font-size: 1.2rem;
+    }
+    
+    #map_wrap {
+        height: 900px;
+    }
+    
+    .control-panel {
+        max-width: 320px;
+    }
+    
+    .info-panel {
+        max-width: 480px;
+        max-height: 700px;
+    }
+    
+    .legend {
+        max-width: 340px;
+    }
+}
+
+/* 프린트 스타일 */
+@media print {
+    body {
+        padding: 0;
+    }
+    
+    #header {
+        background: white;
+        color: black;
+        border: 1px solid #000;
+    }
+    
+    #file-input-container {
+        display: none;
+    }
+    
+    .control-panel,
+    .info-panel {
+        position: static;
+        box-shadow: none;
+        border: 1px solid #000;
+        margin: 10px 0;
+    }
+    
+    .legend {
+        position: static;
+        margin: 10px 0;
+        border: 1px solid #000;
+    }
+    
+    #map_wrap {
+        height: auto;
+        border: 1px solid #000;
+        page-break-inside: avoid;
+    }
+}
+
+/* 접근성 개선 */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* 다크 모드 지원 */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --primary-color: #0056b3;
+        --primary-dark: #003d82;
+        --primary-light: #3d7bc8;
+        --secondary-color: #2d2d2d;
+        --border-color: #4a4a4a;
+        --text-color: #e0e0e0;
+        --text-muted: #999999;
+    }
+    
+    body {
+        background-color: #1a1a1a;
+    }
+    
+    #header {
+        background: var(--primary-dark);
+    }
+    
+    #file-input-container,
+    #result,
+    .control-panel,
+    .info-panel,
+    .legend {
+        background: #2d2d2d;
+        color: var(--text-color);
+    }
+    
+    .control-button {
+        background: #3d3d3d;
+        color: var(--text-color);
+        border-color: var(--border-color);
+    }
+    
+    .control-button:hover {
+        background: #4d4d4d;
+    }
+    
+    .control-button.active {
+        background: var(--primary-color);
+        color: white;
+    }
+    
+    .time-display {
+        background: #3d3d3d;
+        color: var(--primary-light);
+    }
+    
+    .route-control-item {
+        background: #3d3d3d;
+        border-color: var(--border-color);
+    }
+    
+    .route-control-item:hover {
+        background: #4d4d4d;
+    }
+    
+    .info-window {
+        background: #2d2d2d;
+        color: var(--text-color);
+    }
+}
+
+/* 터치 디바이스 최적화 */
+@media (hover: none) and (pointer: coarse) {
+    .control-button,
+    .time-button,
+    .route-toggle,
+    .button {
+        min-height: 44px; /* iOS 권장 터치 타겟 크기 */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .time-slider::-webkit-slider-thumb {
+        width: 28px;
+        height: 28px;
+    }
+    
+    /* 호버 효과를 탭 효과로 변경 */
+    .control-button:active,
+    .time-button:active,
+    .route-toggle:active {
+        transform: scale(0.95);
+    }
+}
+
+/* 폴더블 디바이스 지원 */
+@media (min-width: 320px) and (max-width: 767px) and (min-aspect-ratio: 4/3) {
+    #map_wrap {
+        height: calc(100vh - 200px);
+    }
+    
+    .control-panel,
+    .info-panel {
+        max-height: 30vh;
+    }
+}

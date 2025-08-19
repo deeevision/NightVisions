@@ -1,0 +1,247 @@
+/* css/main.css - 메인 레이아웃 및 기본 스타일 */
+
+:root {
+    --primary-color: #003c7b;
+    --primary-dark: #002855;
+    --primary-light: #0056b3;
+    --secondary-color: #f8f9fa;
+    --border-color: #dee2e6;
+    --text-color: #333333;
+    --text-muted: #6c757d;
+    --shadow: 0 4px 15px rgba(0,0,0,0.2);
+    --border-radius: 8px;
+    --transition: all 0.2s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Malgun Gothic', 'Noto Sans KR', sans-serif;
+    color: var(--text-color);
+    background-color: #f5f5f5;
+    padding: 20px;
+}
+
+/* Header Styles */
+#header {
+    background: var(--primary-color);
+    color: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+}
+
+#header h1 {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+#header p {
+    font-size: 1rem;
+    opacity: 0.95;
+}
+
+/* File Input Container */
+#file-input-container {
+    background: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: var(--border-radius);
+    border: 2px dashed var(--border-color);
+    transition: var(--transition);
+}
+
+#file-input-container:hover {
+    border-color: var(--primary-color);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+#file-input-container.dragover {
+    background: var(--secondary-color);
+    border-color: var(--primary-color);
+    box-shadow: 0 4px 12px rgba(0,60,123,0.2);
+}
+
+#file-input-container label {
+    display: block;
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+}
+
+#fileInput {
+    padding: 8px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    margin-right: 10px;
+    font-size: 14px;
+}
+
+/* File List Display */
+#file-list {
+    margin-top: 10px;
+    padding: 10px;
+    background: var(--secondary-color);
+    border-radius: 4px;
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+#file-list:empty {
+    display: none;
+}
+
+/* Buttons */
+.button {
+    padding: 10px 20px;
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-right: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: var(--transition);
+    display: inline-block;
+}
+
+.button:hover {
+    background: var(--primary-light);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+.button:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+}
+
+.button:disabled {
+    background: var(--text-muted);
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* File Status */
+#fileStatus {
+    margin-left: 15px;
+    font-weight: 600;
+    font-size: 14px;
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 4px;
+    background: transparent;
+    transition: var(--transition);
+}
+
+#fileStatus.success {
+    color: #28a745;
+    background: #d4edda;
+}
+
+#fileStatus.error {
+    color: #dc3545;
+    background: #f8d7da;
+}
+
+#fileStatus.loading {
+    color: #fd7e14;
+    background: #fff3cd;
+}
+
+#fileStatus.ready {
+    color: #007bff;
+    background: #d1ecf1;
+}
+
+/* Result Bar */
+#result {
+    background: white;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: var(--border-radius);
+    font-size: 14px;
+    border-left: 4px solid var(--primary-color);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* Map Container */
+#map_wrap {
+    width: 100%;
+    height: 650px;
+    position: relative;
+    border: 2px solid var(--primary-color);
+    border-radius: var(--border-radius);
+    background: white;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+#map_div {
+    width: 100%;
+    height: 100%;
+}
+
+/* Loading Spinner */
+.loading-spinner {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 9999;
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 5px solid var(--secondary-color);
+    border-top: 5px solid var(--primary-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Tooltips */
+.tooltip {
+    position: absolute;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    pointer-events: none;
+    z-index: 10000;
+    white-space: nowrap;
+}
+
+/* Scrollbar Styles */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--secondary-color);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-dark);
+}
